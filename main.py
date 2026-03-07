@@ -1,7 +1,17 @@
 from fastapi import FastAPI, HTTPException
 from data.books import BOOKS
+from enum import Enum
 
 app = FastAPI()
+
+
+class BookURLChoices(Enum):
+    FANTANSY = "fantasy"
+    SCI_FI = "sci-fi"
+    THRILLER = "thriller"
+    SELF_HELP = "self-help"
+    PRODUCTIVITY = "productivity"
+    FICTION = "fiction"
 
 
 # GET request
@@ -21,8 +31,8 @@ async def get_a_book(book_id: int) -> dict:
 
 # GET books by genre
 @app.get("/books/genre/{genre}")
-async def books_for_genre(genre: str) -> list[dict]:
-    return [b for b in BOOKS if b["genre"].lower() == genre.lower()]
+async def books_for_genre(genre: BookURLChoices) -> list[dict]:
+    return [b for b in BOOKS if b["genre"].lower() == genre.value]
 
 
 # GET request
