@@ -3,8 +3,6 @@ from data.books import BOOKS
 
 app = FastAPI()
 
-# List of hard-coded books
-
 
 # GET request
 @app.get("/books")
@@ -13,12 +11,18 @@ async def get_all_books() -> list[dict]:
 
 
 # GET request - get a single item
-@app.get("/books/{band_id}")
-async def get_a_book(band_id: int) -> dict:
-    book = next((b for b in BOOKS if b["id"] == band_id), None)
+@app.get("/books/{book_id}")
+async def get_a_book(book_id: int) -> dict:
+    book = next((b for b in BOOKS if b["id"] == book_id), None)
     if book is None:
         raise HTTPException(status_code=404, detail="Book not found")
     return book
+
+
+# GET books by genre
+@app.get("/books/genre/{genre}")
+async def books_for_genre(genre: str) -> list[dict]:
+    return [b for b in BOOKS if b["genre"].lower() == genre.lower()]
 
 
 # GET request
