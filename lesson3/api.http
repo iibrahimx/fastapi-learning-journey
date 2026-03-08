@@ -1,0 +1,11 @@
+POST http://localhost:8080/books/
+Content-Type: application/json
+
+{
+    "title": "The Witcher",
+    "author": "Andrzej Sapkowski",
+    "genre": "Dark-Fantasy"
+}
+
+###
+GET http://localhost:8080/books?genre=fantasy
