@@ -1,0 +1,37 @@
+POST http://localhost:8080/books/
+Content-Type: application/json
+
+{
+  "title": "The Witcher",
+  "author": "Andrzej Sapkowski",
+  "genre": "dark fantasy",
+  "editions": [
+    {
+      "edition": "1st",
+      "year": 2007,
+      "publisher": "Orbit",
+      "format": "Hardcover",
+      "release_date": "2007-05-01"
+    },
+    {
+      "edition": "2nd",
+      "year": 2015,
+      "publisher": "Orbit",
+      "format": "Paperback",
+      "release_date": "2015-03-10"
+    },
+    {
+      "edition": "Collector's",
+      "year": 2020,
+      "publisher": "Orbit",
+      "format": "Hardcover",
+      "release_date": "2020-09-15"
+    }
+  ]
+}
+
+###
+GET http://localhost:8080/books
+
+###
+GET http://localhost:8080/books?genre=fantasy

@@ -378,3 +378,17 @@ The database gives it an `id`.
 Any related editions get saved into the edition table with that `book_id`.
 
 That is the full flow the tutorial is probably building toward.
+
+---
+
+## LOGIC FOR POST REQUEST
+
+**Step 1:** Receive `book_data`
+**Step 2:** Create a `Book` object from it
+**Step 3:** Add the book to the session
+**Step 4:** Commit or flush so the book gets an `id`
+**Step 5:** Loop through the editions and create each `Edition`, now using `book.id`
+**Step 6:** Add each edition to the session
+**Step 7:** Commit again
+**Step 8:** Refresh the book
+**Step 9:** Return the saved book

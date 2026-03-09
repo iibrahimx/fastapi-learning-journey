@@ -49,8 +49,12 @@ class EditionCreate(EditionBase):
     pass
 
 
+class EditionRead(EditionBase):
+    id: int
+
+
 class Edition(EditionBase, table=True):
-    id: int = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     book_id: int = Field(
         foreign_key="book.id"
     )  # every edition belongs to a book i.e book_id in edition points to a row in book.
@@ -70,6 +74,11 @@ class BookCreate(BookBase):
     editions: list[EditionCreate] | None = None
 
 
+class BookRead(BookBase):
+    id: int
+    editions: list[EditionRead] = []
+
+
 class Book(BookBase, table=True):
-    id: int = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     editions: list[Edition] = Relationship(back_populates="book")
