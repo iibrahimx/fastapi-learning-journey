@@ -1,7 +1,7 @@
 # Learning FastAPI
 
 This repository documents my learning journey while studying FastAPI.
-I followed a tutorial series and implemented the concepts step-by-step while making small adjustments of my own to better understand how things work.
+I followed a FastAPI tutorial series and implemented the concepts step-by-step while making small adjustments of my own to better understand how things work.
 
 The goal of this repository is simply to practice and understand FastAPI fundamentals, not to build a production application.
 
@@ -99,6 +99,12 @@ As the tutorial progressed and introduced more advanced topics, I created separa
 - Alembic migrations
 - Creating and updating database schema
 
+## Learning Notes
+
+Some additional notes and observations from the tutorial are documented in: `lesson5/LEARNING_NOTES.md`
+
+These notes helped reinforce concepts such as database sessions, model relationships, and Alembic migrations while working through the lessons.
+
 ## Notes
 
 This project is mainly for learning and practice.  
@@ -110,13 +116,13 @@ Some parts are intentionally simple so I could focus on understanding FastAPI co
 
 The tutorial originally used bands and albums, but in this project I implemented a books and editions structure.
 
-Meaning each book can have multiple editions, and each edition belongs to a specific book.
+Each book can have multiple editions, and each edition belongs to a specific book.
 
 ---
 
 ## Example API Endpoints
 
-Some of the endpoints implemented include:
+The API exposes simple endpoints for creating and retrieving books and their editions:
 
 ```text
 GET  /books
@@ -133,7 +139,7 @@ These endpoints demonstrate filtering, request validation, and database interact
 
 The project uses SQLite for simplicity.
 
-Database migrations are managed with Alembic.
+Database schema changes are managed using Alembic migrations.
 
 Example migration steps used during learning:
 
