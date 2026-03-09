@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException, Path, Query, Depends
-from contextlib import asynccontextmanager
+
+# from contextlib import asynccontextmanager
 
 from sqlalchemy.orm import selectinload
 from sqlmodel import Session, select
@@ -8,17 +9,21 @@ from lesson5.models import BookGenre, BookCreate, Book, BookRead, Edition
 from typing import Annotated
 
 
-# Create a lifespan event
-# Run code when the app starts
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    # Create database tables when the app starts
-    init_db()
-    yield
+# REMOVE LIFESPAN EVENT so alembic will be the only one managing the database and not fastapi
+# # Create a lifespan event
+# # Run code when the app starts
+# @asynccontextmanager
+# async def lifespan(app: FastAPI):
+#     # Create database tables when the app starts
+#     init_db()
+#     yield
 
 
-# Create the FastAPI and attach the startup lifespan function
-app = FastAPI(lifespan=lifespan)
+# # Create the FastAPI and attach the startup lifespan function
+# app = FastAPI(lifespan=lifespan)
+
+# Create the FastAPI without the startup lifespan function
+app = FastAPI()
 
 
 # GET all books
