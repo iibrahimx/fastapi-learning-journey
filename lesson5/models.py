@@ -43,6 +43,7 @@ class EditionBase(SQLModel):
     publisher: str
     format: str
     release_date: date
+    pages: int | None = None
 
 
 class EditionCreate(EditionBase):
